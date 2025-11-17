@@ -2,22 +2,14 @@ import { Request, Response } from "express";
 import Stripe from "stripe";
 import { getChannel } from "../config/rabbitmq.config";
 import dotenv from "dotenv";
-dotenv.config(); 
-
-
-
-
+dotenv.config();
 
 const stripe = new Stripe(process.env.STRIPE_SECRET_KEY as string, {
-  apiVersion: "2025-10-29.clover", 
+  apiVersion: "2025-10-29.clover",
 });
-
 
 export const handleStripeWebhook = async (req: Request, res: Response) => {
   try {
-
-    console.log('hitting the req++++++++++');
-    
     const signature = req.headers["stripe-signature"];
     const rawBody = req.body;
 
@@ -51,8 +43,8 @@ export const handleStripeWebhook = async (req: Request, res: Response) => {
 
     console.log(`✅ Published event: ${routingKey}`);
     res.status(200).json({ success: true });
-  } catch (err:any) {
-    console.error("❌ Webhook error:", err.message);
-    res.status(500).json({ error: err.message });
+  } catch (err) {
+    console.error("❌ error:", err);
+    res.status(500).json({ error: err });
   }
 };

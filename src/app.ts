@@ -10,17 +10,14 @@ const app = express();
 app.use(cors());
 app.use(morgan("dev"));
 
-// ✅ Mount the webhook route BEFORE express.json()
 app.post(
   "/webhook",
   bodyParser.raw({ type: "application/json" }),
   handleStripeWebhook
 );
 
-// ✅ Use JSON parsing for all other routes
 app.use(express.json());
 
-// ✅ Mount your router for other endpoints (if any)
 app.use("/", paymentRouter);
 
 export default app;
